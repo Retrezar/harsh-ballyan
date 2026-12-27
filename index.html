@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Harsh Ballyan | 2D/3D Animator</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--sun:#ffd43b;--ink:#1d1a39;--paper:#fffdf5;--coral:#ff6b57}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+.wrap{max-width:1080px;margin:auto;padding:0 24px}
+header{background:var(--sun);border-radius:0 0 50% 50%/0 0 70px 70px;padding-bottom:96px}
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:24px;padding-bottom:24px;font-weight:800}
+nav a{color:var(--ink);text-decoration:none;margin-left:20px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;padding-top:32px}
+h1{font-size:clamp(3.2rem,10vw,7rem);line-height:.95;font-weight:800;letter-spacing:-.03em}
+.hero p{font-size:1.3rem;margin:24px 0 32px;max-width:30ch}
+.btn{display:inline-block;padding:14px 26px;border-radius:99px;border:3px solid var(--ink);font-weight:800;color:var(--ink);text-decoration:none;margin:0 10px 10px 0;transition:transform .2s}
+.btn:hover{transform:translateY(-3px) rotate(-2deg)}
+.solid{background:var(--ink);color:var(--paper)}
+#face{width:100%;max-width:320px;justify-self:center}
+section{padding-top:80px;scroll-margin-top:16px}
+h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;margin-bottom:28px}
+.skills{display:flex;flex-wrap:wrap;gap:12px;list-style:none}
+.skills li{font-size:1.4rem;font-weight:600;padding:12px 24px;border-radius:99px;background:var(--sun)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+.reel{aspect-ratio:9/16;border:0;border-radius:24px;overflow:hidden;cursor:pointer;background:var(--ink);position:relative;transition:transform .2s}
+.reel:hover{transform:translateY(-6px)}
+.reel img{width:100%;height:100%;object-fit:cover}
+.reel::after{content:"▶";position:absolute;right:14px;bottom:14px;width:48px;height:48px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center}
+dialog{margin:auto;border:0;background:none;width:min(92vw,48vh);overflow:visible}
+dialog::backdrop{background:rgba(29,26,57,.9)}
+dialog iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:20px}
+dialog button{display:block;margin:0 0 10px auto;font:800 1rem inherit;padding:8px 18px;border:0;border-radius:99px;background:var(--sun);cursor:pointer}
+footer{margin-top:96px;background:var(--ink);color:var(--paper);padding:64px 0;text-align:center}
+footer .btn{border-color:var(--sun);color:var(--sun)}
+a:focus-visible,button:focus-visible{outline:4px solid var(--coral);outline-offset:3px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}#face{max-width:220px}.grid{grid-template-columns:1fr 1fr;gap:12px}nav a{margin-left:12px}nav span{display:none}nav div{margin:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap"><span>Harsh Ballyan</span><div><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+  <div class="wrap hero">
+    <div>
+      <h1>Harsh Ballyan</h1>
+      <p>2D/3D animator and illustrator telling stories that make people smile.</p>
+      <a class="btn solid" href="#work">Watch my reels</a>
+      <a class="btn" href="Harsh-Ballyan-Resume.pdf" download>Download resume</a>
+    </div>
+    <svg id="face" viewBox="0 0 200 200" role="img" aria-label="Smiling face">
+      <circle cx="100" cy="100" r="94" fill="#fffdf5" stroke="#1d1a39" stroke-width="7"/>
+      <g fill="#1d1a39"><ellipse class="eye" cx="70" cy="80" rx="11" ry="17"/><ellipse class="eye" cx="130" cy="80" rx="11" ry="17"/></g>
+      <path d="M48 120Q100 182 152 120" fill="none" stroke="#1d1a39" stroke-width="9" stroke-linecap="round"/>
+      <g fill="#ff6b57"><circle cx="40" cy="116" r="11"/><circle cx="160" cy="116" r="11"/></g>
+    </svg>
+  </div>
+</header>
+<main class="wrap">
+  <section id="work"><h2>My reels</h2><div class="grid" id="grid"></div></section>
+  <section id="skills"><h2>What I do</h2>
+    <ul class="skills"><li>2D animation</li><li>3D animation</li><li>Illustration</li><li>Visual storytelling</li></ul>
+  </section>
+</main>
+<footer id="contact">
+  <div class="wrap"><h2>Let’s make something fun 🙂</h2>
+  <a class="btn" href="https://www.linkedin.com/in/harsh--ballyan/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+  <a class="btn" href="Harsh-Ballyan-Resume.pdf" download>Download resume</a></div>
+</footer>
+<dialog id="player"><button>Close</button><div></div></dialog>
+<script>
+const ids=["FKXzsD-teRs","vrLyjuZTLyU","_l8G1hxWLEg","vEjVgJ6XguU","qOiPTuGSQTo","8MLd1mkH1R0","pns7Yl_bbN8","G3VctxZ3BDU","JjZHqynEPEo","wjWP5WHbeLw","jVw6OwK6PUI","MGsC1Ocm_Yk"];
+const player=document.getElementById('player'),box=player.querySelector('div');
+ids.forEach((id,i)=>{
+  const b=document.createElement('button');
+  b.className='reel';b.setAttribute('aria-label','Play reel '+(i+1));
+  b.innerHTML=`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">`;
+  b.onclick=()=>{
+    if(location.protocol==='file:'){window.open('https://youtube.com/shorts/'+id,'_blank');return}
+    box.innerHTML=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" title="Reel ${i+1}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+    player.showModal();
+  };
+  document.getElementById('grid').append(b);
+});
+player.querySelector('button').onclick=()=>player.close();
+player.onclose=()=>box.innerHTML='';
+addEventListener('pointermove',e=>{
+  const r=document.getElementById('face').getBoundingClientRect();
+  const a=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2);
+  document.querySelectorAll('.eye').forEach(x=>x.style.transform=`translate(${Math.cos(a)*7}px,${Math.sin(a)*7}px)`);
+});
+</script>
+</body>
+</html>
